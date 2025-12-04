@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HealthPredict – Hospitals</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div>
+          <div class="brand">HealthPredict</div>
+          <div class="nav-section">
+            <div class="nav-section-title">Main</div>
+            <div class="nav-links">
+              <a href="{{ url_for('dashboard_page') }}" class="nav-link"
+                >Dashboard</a
+              >
+              <a href="{{ url_for('doctors_page') }}" class="nav-link"
+                >Doctors</a
+              >
+              <a href="{{ url_for('hospitals_page') }}" class="nav-link active"
+                >Hospitals</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <a href="{{ url_for('login_page') }}" class="btn" style="width: 100%">
+            Logout
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <div class="main-title">Partner Hospitals</div>
+            <div class="muted">
+              Centers equipped with oncology departments and diagnostic
+              facilities.
+            </div>
+          </div>
+        </header>
+
+        <section class="grid grid-2">
+          <div class="panel">
+            <h2 style="font-size: 1rem; margin-bottom: 0.5rem">
+              City Care Hospital
+            </h2>
+            <p class="muted" style="margin-bottom: 0.5rem">
+              Multi-specialty hospital with a dedicated breast cancer clinic.
+            </p>
+            <ul
+              style="
+                padding-left: 1rem;
+                font-size: 0.9rem;
+                color: #4b5563;
+                line-height: 1.6;
+              "
+            >
+              <li>24×7 emergency and ICU</li>
+              <li>Advanced mammography & biopsy unit</li>
+              <li>Day-care chemotherapy center</li>
+              <li>padamata,vijayawada</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h2 style="font-size: 1rem; margin-bottom: 0.5rem">
+              Metro Oncology Center
+            </h2>
+            <p class="muted" style="margin-bottom: 0.5rem">
+              Specialized cancer institute with surgical and radiation oncology.
+            </p>
+            <ul
+              style="
+                padding-left: 1rem;
+                font-size: 0.9rem;
+                color: #4b5563;
+                line-height: 1.6;
+              "
+            >
+              <li>Linear accelerator for radiation therapy</li>
+              <li>Breast reconstruction surgery unit</li>
+              <li>Support groups and counseling services</li>
+              <li>autonagar,vijayawada</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h2 style="font-size: 1rem; margin-bottom: 0.5rem">
+              Sunrise Hospital
+            </h2>
+            <p class="muted" style="margin-bottom: 0.5rem">
+              Tertiary care hospital known for early detection programs.
+            </p>
+            <ul
+              style="
+                padding-left: 1rem;
+                font-size: 0.9rem;
+                color: #4b5563;
+                line-height: 1.6;
+              "
+            >
+              <li>Community screening camps</li>
+              <li>Genetic counseling for high-risk families</li>
+              <li>Tele-consultation with senior oncologists</li>
+              <li>padamata,vijayawada</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h2 style="font-size: 1rem; margin-bottom: 0.5rem">
+              Global Health Institute
+            </h2>
+            <p class="muted" style="margin-bottom: 0.5rem">
+              Research-focused hospital with clinical trials in oncology.
+            </p>
+            <ul
+              style="
+                padding-left: 1rem;
+                font-size: 0.9rem;
+                color: #4b5563;
+                line-height: 1.6;
+              "
+            >
+              <li>Access to latest targeted therapies</li>
+              <li>Multi-disciplinary tumor board</li>
+              <li>Personalized treatment planning</li>
+              <li>krishna Lanka,vijayawada</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

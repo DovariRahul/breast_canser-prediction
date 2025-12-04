@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Breast Cancer SVM – Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div>
+          <div class="brand">HealthPredict</div>
+          <div class="nav-section">
+            <div class="nav-section-title">Main</div>
+            <div class="nav-links">
+              <a
+                href="{{ url_for('dashboard_page') }}"
+                class="nav-link active"
+                >Dashboard</a
+              >
+              <a href="{{ url_for('doctors_page') }}" class="nav-link"
+                >Doctors</a
+              >
+              <a href="{{ url_for('hospitals_page') }}" class="nav-link"
+                >Hospitals</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <a href="{{ url_for('login_page') }}" class="btn" style="width: 100%">
+            Logout
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <div class="main-title">Risk Prediction</div>
+            <div class="muted">
+              Enter tumor characteristics to get an SVM-based prediction.
+            </div>
+          </div>
+          <div class="badge">SVM Model • RBF kernel</div>
+        </header>
+
+        <section class="grid grid-2">
+          <!-- Prediction panel -->
+          <div class="panel">
+            <h2 style="margin-bottom: 0.75rem; font-size: 1rem">
+              Patient Tumor Features
+            </h2>
+            <form id="prediction-form">
+              <div class="grid grid-2">
+                <div class="input-group">
+                  <label for="mean-radius">Mean Radius</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    id="mean-radius"
+                    placeholder="e.g. 14.1"
+                    required
+                  />
+                </div>
+
+                <div class="input-group">
+                  <label for="mean-texture">Mean Texture</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    id="mean-texture"
+                    placeholder="e.g. 19.8"
+                    required
+                  />
+                </div>
+
+                <div class="input-group">
+                  <label for="mean-perimeter">Mean Perimeter</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    id="mean-perimeter"
+                    placeholder="e.g. 90.2"
+                    required
+                  />
+                </div>
+
+                <div class="input-group">
+                  <label for="mean-area">Mean Area</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    id="mean-area"
+                    placeholder="e.g. 600"
+                    required
+                  />
+                </div>
+
+                <div class="input-group">
+                  <label for="mean-smoothness">Mean Smoothness</label>
+                  <input
+                    type="number"
+                    step="0.0001"
+                    id="mean-smoothness"
+                    placeholder="e.g. 0.09"
+                    required
+                  />
+                </div>
+              </div>
+
+              <button type="submit" class="btn" style="margin-top: 0.75rem">
+                Predict
+              </button>
+
+              <div id="prediction-error" class="error"></div>
+              <div
+                id="prediction-result"
+                class="prediction-result"
+                style="margin-top: 0.75rem"
+              ></div>
+            </form>
+          </div>
+
+          <!-- Info panel -->
+          <div class="panel">
+            <h2 style="margin-bottom: 0.75rem; font-size: 1rem">
+              Interpretation
+            </h2>
+            <p class="muted" style="margin-bottom: 0.6rem">
+              This tool uses a Support Vector Machine trained on the Breast
+              Cancer Wisconsin dataset. It predicts whether a tumor is likely
+              benign or malignant based on the features you provide.
+            </p>
+            <ul
+              style="
+                padding-left: 1.1rem;
+                font-size: 0.9rem;
+                color: #4b5563;
+                line-height: 1.6;
+              "
+            >
+              <li>The output is a clinical support tool, not a diagnosis.</li>
+              <li>Always consult a certified oncologist for medical decisions.</li>
+              <li>
+                Higher confidence means the model is more sure of its outcome, not
+                that the outcome is guaranteed.
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

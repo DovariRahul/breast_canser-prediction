@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HealthPredict – Doctors</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div>
+          <div class="brand">HealthPredict</div>
+          <div class="nav-section">
+            <div class="nav-section-title">Main</div>
+            <div class="nav-links">
+              <a href="{{ url_for('dashboard_page') }}" class="nav-link"
+                >Dashboard</a
+              >
+              <a href="{{ url_for('doctors_page') }}" class="nav-link active"
+                >Doctors</a
+              >
+              <a href="{{ url_for('hospitals_page') }}" class="nav-link"
+                >Hospitals</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <a href="{{ url_for('login_page') }}" class="btn" style="width: 100%">
+            Logout
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <div class="main-title">Oncology Specialists</div>
+            <div class="muted">
+              Consult experienced doctors for diagnosis and treatment.
+            </div>
+          </div>
+
+          <!-- Add Doctor button -->
+          <button
+            type="button"
+            class="btn"
+            id="toggle-add-doctor"
+            style="font-size: 0.85rem"
+          >
+            + Add Doctor
+          </button>
+        </header>
+
+        <!-- Hidden add-doctor form panel -->
+        <section
+          class="panel"
+          id="add-doctor-panel"
+          style="display: none; margin-bottom: 1rem"
+        >
+          <h2 style="font-size: 1rem; margin-bottom: 0.5rem">
+            Add New Doctor
+          </h2>
+          <p class="muted" style="margin-bottom: 0.75rem">
+            Fill in the details below to add a new doctor to the list.
+          </p>
+
+          <form method="post" action="{{ url_for('doctors_page') }}">
+            <div class="grid grid-2">
+              <div class="input-group">
+                <label for="name">Name *</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Dr. Jane Doe"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="specialization">Specialization *</label>
+                <input
+                  type="text"
+                  id="specialization"
+                  name="specialization"
+                  placeholder="e.g. Medical Oncologist"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="hospital">Hospital *</label>
+                <input
+                  type="text"
+                  id="hospital"
+                  name="hospital"
+                  placeholder="e.g. City Care Hospital"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="experience">Experience</label>
+                <input
+                  type="text"
+                  id="experience"
+                  name="experience"
+                  placeholder="e.g. 8 years"
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="contact">Contact</label>
+                <input
+                  type="text"
+                  id="contact"
+                  name="contact"
+                  placeholder="email or phone"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn"
+              style="margin-top: 0.75rem; min-width: 120px"
+            >
+              Save Doctor
+            </button>
+          </form>
+        </section>
+
+        <!-- Doctors list -->
+        <section class="panel">
+          <h2 style="font-size: 1rem; margin-bottom: 0.5rem">
+            Doctors List
+          </h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Specialization</th>
+                <th>Hospital</th>
+                <th>Experience</th>
+                <th>Contact</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if doctors %}
+              {% for d in doctors %}
+              <tr>
+                <td>{{ d.name }}</td>
+                <td>{{ d.specialization }}</td>
+                <td>{{ d.hospital }}</td>
+                <td>{{ d.experience }}</td>
+                <td>{{ d.contact }}</td>
+              </tr>
+              {% endfor %}
+              {% else %}
+              <tr>
+                <td colspan="5" class="muted">
+                  No doctors added yet. Use the "Add Doctor" button above.
+                </td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <!-- Your global JS (for prediction etc.) -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+    <!-- INLINE toggle script just for this page -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const toggleBtn = document.getElementById("toggle-add-doctor");
+        const panel = document.getElementById("add-doctor-panel");
+
+        if (!toggleBtn || !panel) return;
+
+        // Ensure it's hidden initially
+        panel.style.display = "none";
+
+        toggleBtn.addEventListener("click", function () {
+          panel.style.display =
+            panel.style.display === "none" || panel.style.display === ""
+              ? "block"
+              : "none";
+        });
+      });
+    </script>
+  </body>
+</html>

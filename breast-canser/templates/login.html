@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Breast Cancer SVM – Login</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="card">
+        <div class="card-title">HealthPredict Portal</div>
+        <div class="card-subtitle">
+          Sign in to access breast cancer risk prediction and hospital details.
+        </div>
+
+        <!-- Simple static login; you can extend later -->
+        <form id="login-form" action="{{ url_for('dashboard_page') }}">
+          <div class="input-group">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn">Login</button>
+
+          <div class="muted" style="margin-top: 0.6rem">
+            (Demo login – not yet connected to a real database.)
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
